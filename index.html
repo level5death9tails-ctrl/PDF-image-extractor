@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PDF Image Extractor</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- PDF.js の読み込み -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>PDF Image Extractor</h1>
+        <p>PDFを選んで画像を抽出し、長押しで保存</p>
+    </header>
+
+    <main>
+        <div class="upload-container">
+            <input type="file" id="pdf-upload" accept="application/pdf" />
+            <label for="pdf-upload" class="upload-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                PDFファイルを選択
+            </label>
+            <div id="file-name" class="file-name"></div>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>ページを画像に変換中...</p>
+        </div>
+
+        <div id="image-container" class="image-container">
+            <!-- ここに画像が追加されます -->
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
